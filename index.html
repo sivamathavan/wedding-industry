@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethereal Weddings Coimbatore | Luxury Wedding Planner & Decorator</title>
+    <meta name="description" content="Premier luxury wedding planning and decoration services in Coimbatore. We craft dream weddings with elegance and precision. Ethereal Weddings - Your Dream Wedding, Perfectly Crafted.">
+    <meta name="keywords" content="Wedding Planner Coimbatore, Wedding Decorator Tamil Nadu, Luxury Wedding Services Coimbatore, Best Wedding Photography Coimbatore, Wedding Catering Coimbatore">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        :root {
+            --ivory: #FFFFF0;
+            --gold: #D4AF37;
+            --burgundy: #800020;
+            --burgundy-dark: #600018;
+            --white: #FFFFFF;
+            --text: #2C2C2C;
+            --white: #FFFFFF;
+            --transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        /* --- Page Curtain --- */
+        .curtain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--ivory);
+            z-index: 9999;
+            transform: translateY(100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .curtain.active {
+            animation: slideUpDown 1.2s cubic-bezier(0.85, 0, 0.15, 1) forwards;
+        }
+
+        @keyframes slideUpDown {
+            0% { transform: translateY(100%); }
+            50% { transform: translateY(0); }
+            100% { transform: translateY(-100%); }
+        }
+
+        /* --- Reveal --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* --- Typography Tokens --- */
+        .display-lg {
+            font-family: 'Inter', sans-serif;
+            font-size: 82.08px;
+            font-weight: 200;
+            line-height: 72.2304px;
+            letter-spacing: -0.025em;
+            text-transform: none;
+        }
+
+        .body-md {
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            font-weight: 300;
+            line-height: 28px;
+            letter-spacing: normal;
+            text-transform: none;
+        }
+
+        .label-md {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 16px;
+            letter-spacing: normal;
+            text-transform: none;
+        }
+
+        h1, h2, h3, h4, .serif {
+            color: var(--burgundy);
+        }
+
+        .cursive {
+            font-family: 'Great Vibes', cursive;
+            color: var(--gold);
+        }
+
+        body {
+            background-color: var(--ivory);
+            color: var(--text);
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            font-weight: 300;
+            line-height: 28px;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(255, 255, 240, 0.9);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo {
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            color: var(--burgundy);
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .logo-tag {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 16px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--burgundy);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .cta-btn {
+            background: var(--burgundy);
+            color: var(--ivory);
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            border: 1px solid var(--burgundy);
+        }
+
+        .cta-btn:hover {
+            background: transparent;
+            color: var(--burgundy);
+        }
+
+        /* --- Hero --- */
+        #hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        #petal-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            color: var(--ivory);
+            margin-bottom: 1rem;
+        }
+
+        .hero-content .cursive {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Broken Image Fallback */
+        img {
+            position: relative;
+            background-color: #f8f8f8;
+        }
+
+        img::after {
+            content: "\f03e";
+            font-family: "Phosphor-Fill";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #eee;
+            color: #ccc;
+            font-size: 2rem;
+        }
+
+        /* --- Sections --- */
+        section {
+            padding: 10rem 8%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .section-header span {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 16px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 82.08px;
+            font-weight: 200;
+            line-height: 72.2304px;
+            letter-spacing: -0.025em;
+        }
+
+        /* --- Services --- */
+        .services-strip {
+            display: flex;
+            justify-content: space-around;
+            padding: 4rem 8%;
+            background: var(--white);
+            flex-wrap: wrap;
+            gap: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .service-item {
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .service-item i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .service-item h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- Real Weddings --- */
+        .wedding-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .wedding-card {
+            background: var(--white);
+            overflow: hidden;
+            position: relative;
+            transition: var(--transition);
+            opacity: 1 !important; /* Ensure visibility */
+            border: 1px solid #eee;
+        }
+
+        .wedding-img {
+            height: 500px;
+            overflow: hidden;
+            background-color: #f0e6d2;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .wedding-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .wedding-card:hover .wedding-img img {
+            transform: scale(1.05);
+        }
+
+        .wedding-info {
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .wedding-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .wedding-info p {
+            color: var(--gold);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- Why Choose Us --- */
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 4rem;
+            text-align: center;
+        }
+
+        .trust-item i {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- Testimonials --- */
+        .testimonial-carousel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .testimonial-card {
+            padding: 3rem;
+            background: var(--white);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            text-align: center;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .couple-name {
+            font-weight: 700;
+            color: var(--burgundy);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- Floating WhatsApp --- */
+        .wa-float {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: #25D366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 10000;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* --- Portfolio Gallery --- */
+        .gallery-grid {
+            columns: 3 300px;
+            column-gap: 1.5rem;
+        }
+
+        .gallery-item {
+            margin-bottom: 1.5rem;
+            break-inside: avoid;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+            filter: brightness(0.8);
+        }
+
+        /* --- Packages --- */
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .package-card {
+            background: var(--white);
+            padding: 4rem 3rem;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .package-card.featured {
+            background: var(--burgundy);
+            color: var(--ivory);
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(128, 0, 32, 0.2);
+        }
+
+        .package-card.featured h3, .package-card.featured h2 {
+            color: var(--ivory);
+        }
+
+        .package-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .package-card h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .package-card ul {
+            list-style: none;
+            margin-bottom: 3rem;
+        }
+
+        .package-card ul li {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--burgundy);
+            color: var(--ivory);
+            padding: 8rem 8% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 5rem;
+            margin-bottom: 5rem;
+        }
+
+        .footer-col h4 {
+            color: var(--gold);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 1rem; }
+        .footer-col ul li a {
+            color: var(--ivory);
+            text-decoration: none;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover { opacity: 1; color: var(--gold); }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,240,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.5;
+            letter-spacing: 1px;
+        }
+
+        /* --- Page Management --- */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .section-header h2 { font-size: 2.5rem; }
+            .gallery-grid { columns: 1; }
+            .package-card.featured { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/919000000000" class="wa-float">
+        <i class="ph-bold ph-whatsapp-logo"></i>
+    </a>
+
+    <!-- Nav -->
+    <nav id="nav">
+        <a href="#" class="logo" onclick="showPage('home')">
+            <span class="logo-text">ETHEREAL</span>
+            <span class="logo-tag">Weddings Coimbatore</span>
+        </a>
+        <div class="nav-links">
+            <a href="#" onclick="showPage('home')">Home</a>
+            <a href="#" onclick="showPage('portfolio')">Portfolio</a>
+            <a href="#" onclick="showPage('packages')">Packages</a>
+            <a href="#" onclick="showPage('contact')">Contact</a>
+        </div>
+        <a href="#contact" class="cta-btn" onclick="showPage('contact')">Plan My Wedding</a>
+    </nav>
+
+    <!-- --- HOME PAGE --- -->
+    <main id="home-page" class="page active">
+        <header id="hero">
+            <canvas id="petal-canvas"></canvas>
+            <div class="hero-content" style="position: relative; z-index: 2;">
+                <span class="cursive" style="color: var(--ivory);">Coimbatore's Premier Planners</span>
+                <h1 class="display-lg">Your Dream Wedding,<br>Perfectly Crafted.</h1>
+                <p style="margin-bottom: 2.5rem; font-size: 1.1rem; letter-spacing: 2px; text-transform: uppercase;">Planning | Decor | Photography | Memories</p>
+                <a href="#portfolio" class="cta-btn" style="background: var(--gold); border-color: var(--gold);" onclick="showPage('portfolio')">View Our Work</a>
+            </div>
+        </header>
+
+        <div class="services-strip">
+            <div class="service-item"><i class="ph ph-calendar-check"></i><h4>Planning</h4></div>
+            <div class="service-item"><i class="ph ph-flower-lotus"></i><h4>Decoration</h4></div>
+            <div class="service-item"><i class="ph ph-camera"></i><h4>Photography</h4></div>
+            <div class="service-item"><i class="ph ph-cooking-pot"></i><h4>Catering</h4></div>
+            <div class="service-item"><i class="ph ph-buildings"></i><h4>Venues</h4></div>
+        </div>
+
+        <section id="real-weddings">
+            <div class="section-header">
+                <span class="label-md">RECENT CELEBRATIONS</span>
+                <h2 class="display-lg">Real Wedding Stories</h2>
+            </div>
+            <div class="wedding-grid">
+                <div class="wedding-card">
+                    <div class="wedding-img"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=800&auto=format&fit=crop" alt="Wedding"></div>
+                    <div class="wedding-info">
+                        <h3 style="color: var(--burgundy) !important; font-weight: 700;">Arjun & Kavya</h3>
+                        <p style="color: var(--gold) !important; font-weight: 600;">The Residency Towers, Coimbatore</p>
+                    </div>
+                </div>
+                <div class="wedding-card">
+                    <div class="wedding-img"><img src="https://picsum.photos/id/674/800/1000" alt="Wedding"></div>
+                    <div class="wedding-info">
+                        <h3 style="color: var(--burgundy) !important; font-weight: 700;">Rohit & Anjali</h3>
+                        <p style="color: var(--gold) !important; font-weight: 600;">Le Meridien, Coimbatore</p>
+                    </div>
+                </div>
+                <div class="wedding-card">
+                    <div class="wedding-img"><img src="https://picsum.photos/id/249/800/1000" alt="Wedding"></div>
+                    <div class="wedding-info">
+                        <h3 style="color: var(--burgundy) !important; font-weight: 700;">Siddharth & Meera</h3>
+                        <p style="color: var(--gold) !important; font-weight: 600;">The Gateway Hotel, Coonoor</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-us" style="background: var(--white);">
+            <div class="section-header">
+                <span class="label-md">OUR PROMISE</span>
+                <h2 class="display-lg">Why Choose Ethereal</h2>
+            </div>
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <i class="ph ph-medal"></i>
+                    <h4 class="serif" style="font-size: 1.5rem; margin-bottom: 1rem;">Experience</h4>
+                    <p>Over 10 years of crafting high-end weddings across Tamil Nadu.</p>
+                </div>
+                <div class="trust-item">
+                    <i class="ph ph-eye"></i>
+                    <h4 class="serif" style="font-size: 1.5rem; margin-bottom: 1rem;">Attention to Detail</h4>
+                    <p>Every flower, every light, every moment meticulously planned.</p>
+                </div>
+                <div class="trust-item">
+                    <i class="ph ph-infinity"></i>
+                    <h4 class="serif" style="font-size: 1.5rem; margin-bottom: 1rem;">Full Service</h4>
+                    <p>From Mehendi to Reception, we handle everything seamlessy.</p>
+                </div>
+                <div class="trust-item">
+                    <i class="ph ph-wallet"></i>
+                    <h4 class="serif" style="font-size: 1.5rem; margin-bottom: 1rem;">On-Budget</h4>
+                    <p>Luxury experiences tailored to your specific financial planning.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="section-header">
+                <span class="label-md">WORDS OF LOVE</span>
+                <h2 class="display-lg">Client Testimonials</h2>
+            </div>
+            <div class="testimonial-carousel">
+                <div class="testimonial-card">
+                    <p>"Ethereal Weddings made our vision a reality. The decoration was beyond what we imagined, and the coordination was flawless. Thank you for making our day so special!"</p>
+                    <span class="couple-name">— Priyanka & Akash</span>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Professional, creative, and extremely patient. They handled the entire 3-day wedding in Coimbatore with such grace. Our guests are still talking about the decor!"</p>
+                    <span class="couple-name">— Deepa & Vivek</span>
+                </div>
+                <div class="testimonial-card">
+                    <p>"The best wedding planners in Coimbatore, hands down. They took all the stress away so we could actually enjoy our own wedding. Highly recommended!"</p>
+                    <span class="couple-name">— Sneha & Rahul</span>
+                </div>
+            </div>
+        </section>
+
+        <div style="background: var(--burgundy); color: var(--ivory); padding: 6rem 8%; text-align: center;">
+            <h2 class="serif" style="color: var(--ivory); font-size: 3rem; margin-bottom: 1.5rem;">Planning Your Dream Wedding?</h2>
+            <p style="margin-bottom: 2.5rem; opacity: 0.8;">Let's discuss how we can make your special day absolutely unforgettable.</p>
+            <a href="https://wa.me/919000000000?text=I'd like to plan a wedding" class="cta-btn" style="background: var(--gold); border-color: var(--gold);">Chat on WhatsApp</a>
+        </div>
+    </main>
+
+    <!-- --- PORTFOLIO PAGE --- -->
+    <main id="portfolio-page" class="page">
+        <section style="padding-top: 10rem;">
+            <div class="section-header">
+                <span class="label-md">GALLERY</span>
+                <h2 class="display-lg">Our Masterpieces</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1000&auto=format&fit=crop" alt="Mandap"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1522673607200-164883eecd4c?q=80&w=1000&auto=format&fit=crop" alt="Decor"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=1000&auto=format&fit=crop" alt="Portrait"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1510076857177-74700760be15?q=80&w=1000&auto=format&fit=crop" alt="Reception"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?q=80&w=1000&auto=format&fit=crop" alt="Dining"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=1000&auto=format&fit=crop" alt="Groom"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1541250848049-b4f7141dca3f?q=80&w=1000&auto=format&fit=crop" alt="Bride"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1513273159381-c49479ca437c?q=80&w=1000&auto=format&fit=crop" alt="Floral"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- --- PACKAGES PAGE --- -->
+    <main id="packages-page" class="page">
+        <section style="padding-top: 10rem;">
+            <div class="section-header">
+                <span class="label-md">INVESTMENT</span>
+                <h2 class="display-lg">Wedding Collections</h2>
+            </div>
+            <div class="package-grid">
+                <div class="package-card">
+                    <h3 class="serif">Silver</h3>
+                    <p style="margin-bottom: 1rem; color: var(--gold); letter-spacing: 2px;">THE ESSENTIALS</p>
+                    <h2 class="serif">₹3.5L+</h2>
+                    <ul>
+                        <li>Full Decor for Main Hall</li>
+                        <li>Traditional Photography</li>
+                        <li>Basic Sound & Light</li>
+                        <li>Venue Coordination</li>
+                    </ul>
+                    <a href="https://wa.me/919000000000?text=Silver Package Inquiry" class="cta-btn">Enquire Now</a>
+                </div>
+                <div class="package-card featured">
+                    <h3 class="serif">Gold</h3>
+                    <p style="margin-bottom: 1rem; color: var(--gold); letter-spacing: 2px;">MOST POPULAR</p>
+                    <h2 class="serif">₹7.5L+</h2>
+                    <ul>
+                        <li>Premium Themed Decor</li>
+                        <li>Cinematic Film & Photos</li>
+                        <li>Mehendi & Sangeet Decor</li>
+                        <li>Full Wedding Management</li>
+                        <li>Gifting & Favours Help</li>
+                    </ul>
+                    <a href="https://wa.me/919000000000?text=Gold Package Inquiry" class="cta-btn" style="background: var(--gold); border-color: var(--gold);">Enquire Now</a>
+                </div>
+                <div class="package-card">
+                    <h3 class="serif">Platinum</h3>
+                    <p style="margin-bottom: 1rem; color: var(--gold); letter-spacing: 2px;">ULTIMATE LUXURY</p>
+                    <h2 class="serif">₹15L+</h2>
+                    <ul>
+                        <li>Custom Royal Decor</li>
+                        <li>Elite Photography Team</li>
+                        <li>International Catering Link</li>
+                        <li>Guest Travel Management</li>
+                        <li>Full Pre-Wedding Shoot</li>
+                        <li>Post-Wedding Album</li>
+                    </ul>
+                    <a href="https://wa.me/919000000000?text=Platinum Package Inquiry" class="cta-btn">Enquire Now</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- --- CONTACT PAGE --- -->
+    <main id="contact-page" class="page">
+        <section style="padding-top: 10rem;">
+            <div class="section-header">
+                <span class="label-md">GET IN TOUCH</span>
+                <h2 class="display-lg">Begin Your Journey</h2>
+            </div>
+            <div class="wedding-grid">
+                <div style="background: var(--white); padding: 4rem;">
+                    <h3 class="serif" style="margin-bottom: 2rem;">Inquiry Form</h3>
+                    <form style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <input type="text" placeholder="Your Name" style="padding: 1rem; border: 1px solid #ddd; outline: none;">
+                        <input type="tel" placeholder="Phone Number" style="padding: 1rem; border: 1px solid #ddd; outline: none;">
+                        <input type="date" placeholder="Wedding Date" style="padding: 1rem; border: 1px solid #ddd; outline: none;">
+                        <select style="padding: 1rem; border: 1px solid #ddd; outline: none;">
+                            <option value="" disabled selected>Expected Guest Count</option>
+                            <option>100 - 300</option>
+                            <option>300 - 800</option>
+                            <option>800+</option>
+                        </select>
+                        <textarea placeholder="Tell us about your dream wedding..." rows="5" style="padding: 1rem; border: 1px solid #ddd; outline: none;"></textarea>
+                        <button type="submit" class="cta-btn">Send Inquiry</button>
+                    </form>
+                </div>
+                <div>
+                    <div style="margin-bottom: 3rem;">
+                        <h4 class="serif" style="font-size: 1.5rem; margin-bottom: 1rem;">Our Studio</h4>
+                        <p>12, West Club Road, Race Course,<br>Coimbatore, Tamil Nadu 641018</p>
+                    </div>
+                    <div style="margin-bottom: 3rem;">
+                        <h4 class="serif" style="font-size: 1.5rem; margin-bottom: 1rem;">Contact Details</h4>
+                        <p>hello@etherealweddings.in<br>+91 90000 00000</p>
+                    </div>
+                    <div style="width: 100%; height: 300px; background: #ddd; display: flex; align-items: center; justify-content: center;">
+                        <p>Google Maps Embed Placeholder</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="margin-bottom: 2rem; display: block;">
+                    <span class="logo-text" style="color: var(--ivory);">ETHEREAL</span>
+                </a>
+                <p style="opacity: 0.7;">Crafting romantic, high-end wedding experiences in Coimbatore and beyond. Your love story deserves a perfect stage.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('portfolio')">Our Portfolio</a></li>
+                    <li><a href="#" onclick="showPage('packages')">Collections</a></li>
+                    <li><a href="#" onclick="showPage('contact')">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Our Story</h4>
+                <div class="social-links">
+                    <a href="#"><i class="ph ph-instagram-logo"></i></a>
+                    <a href="#"><i class="ph ph-facebook-logo"></i></a>
+                    <a href="#"><i class="ph ph-pinterest-logo"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Our Studio</h4>
+                <p>Race Course, Coimbatore<br>Available by Appointment Only</p>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 Ethereal Weddings Coimbatore. Elegance Crafted by Antigravity.
+        </div>
+    </footer>
+
+    <!-- Curtain -->
+    <div id="curtain" class="curtain">
+        <h2 class="cursive" style="font-size: 3rem;">Ethereal</h2>
+    </div>
+
+    <script>
+        // --- Petal Animation ---
+        function initPetals() {
+            const canvas = document.getElementById('petal-canvas');
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const petals = [];
+            for (let i = 0; i < 25; i++) {
+                petals.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 10 + 5,
+                    velX: Math.random() * 2 - 1,
+                    velY: Math.random() * 1 + 0.5,
+                    rot: Math.random() * 360,
+                    rotVel: Math.random() * 2 - 1
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = "rgba(255, 182, 193, 0.4)";
+                petals.forEach(p => {
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot * Math.PI / 180);
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.size, p.size / 2, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                    p.x += p.velX;
+                    p.y += p.velY;
+                    p.rot += p.rotVel;
+                    if (p.y > canvas.height) p.y = -20;
+                    if (p.x > canvas.width) p.x = 0;
+                    if (p.x < 0) p.x = canvas.width;
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // --- Page Transitions ---
+        function showPage(pageId) {
+            const curtain = document.getElementById('curtain');
+            curtain.classList.add('active');
+            
+            setTimeout(() => {
+                const pages = document.querySelectorAll('.page');
+                pages.forEach(p => p.classList.remove('active'));
+                document.getElementById(pageId + '-page').classList.add('active');
+                window.scrollTo(0, 0);
+                ScrollTrigger.refresh();
+            }, 600);
+
+            setTimeout(() => {
+                curtain.classList.remove('active');
+            }, 1200);
+        }
+
+        // --- GSAP & Reveals ---
+        gsap.registerPlugin(ScrollTrigger);
+        function initAnimations() {
+            gsap.from(".hero-content", { duration: 1.5, opacity: 0, y: 50, ease: "power4.out" });
+            
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach(r => observer.observe(r));
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initPetals();
+            initAnimations();
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('nav');
+            if (window.scrollY > 100) nav.style.padding = "1rem 8%";
+            else nav.style.padding = "1.5rem 8%";
+        });
+    </script>
+</body>
+</html>
