@@ -137,15 +137,10 @@
             transition: var(--transition);
             border-bottom: 1px solid rgba(212, 175, 55, 0.2);
             flex-wrap: nowrap;
-            overflow: hidden;
         }
 
-        /* Prevent logo from shrinking too much on mobile */
         .logo {
             flex-shrink: 0;
-        }
-
-        .logo {
             text-decoration: none;
             text-align: center;
         }
@@ -170,17 +165,19 @@
 
         .nav-links {
             display: flex;
-            gap: 2.5rem;
+            gap: 2rem;
+            flex-shrink: 1;
         }
 
         .nav-links a {
             text-decoration: none;
             color: var(--burgundy);
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             text-transform: uppercase;
             letter-spacing: 1px;
             font-weight: 600;
             transition: var(--transition);
+            white-space: nowrap;
         }
 
         .nav-links a:hover {
@@ -190,13 +187,15 @@
         .cta-btn {
             background: var(--burgundy);
             color: var(--ivory);
-            padding: 0.8rem 2rem;
+            padding: 0.75rem 1.5rem;
             text-decoration: none;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             transition: var(--transition);
             border: 1px solid var(--burgundy);
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .cta-btn:hover {
@@ -603,7 +602,6 @@
 
         /* --- Mobile Menu Overlay --- */
         .mobile-menu {
-            display: none;
             position: fixed;
             top: 0;
             left: 0;
@@ -612,17 +610,20 @@
             background: rgba(255, 255, 240, 0.98);
             backdrop-filter: blur(20px);
             z-index: 1050;
+            display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 2.5rem;
             opacity: 0;
+            visibility: hidden;
             pointer-events: none;
-            transition: opacity 0.4s ease;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
         }
 
         .mobile-menu.open {
             opacity: 1;
+            visibility: visible;
             pointer-events: all;
         }
 
@@ -633,7 +634,6 @@
             font-weight: 200;
             text-transform: uppercase;
             letter-spacing: 4px;
-            transition: color 0.3s ease;
             opacity: 0;
             transform: translateY(20px);
             transition: opacity 0.4s ease, transform 0.4s ease, color 0.3s ease;
@@ -684,39 +684,89 @@
         }
 
         /* --- Responsive --- */
-        @media (max-width: 768px) {
+
+        /* Mid-range: tighten nav before collapse */
+        @media (max-width: 1024px) {
+            nav { padding: 1.2rem 4%; }
+            .nav-links { gap: 1.5rem; }
+            .nav-links a { font-size: 0.78rem; }
+            .logo-text { font-size: 1.5rem; }
+        }
+
+        @media (max-width: 900px) {
             .nav-links { display: none !important; }
             .cta-btn.nav-cta { display: none !important; }
             .hamburger { display: flex !important; }
-            .mobile-menu { display: flex; }
 
-            nav { padding: 1.2rem 6%; }
+            nav { padding: 1.2rem 5%; }
 
             .logo-text { font-size: 1.3rem; }
             .logo-tag { font-size: 9px; letter-spacing: 2px; }
 
-            .section-header h2 { font-size: 2.2rem; line-height: 1.15; }
-            section { padding: 5rem 5%; }
+            .display-lg {
+                font-size: clamp(1.8rem, 8vw, 3.5rem);
+                line-height: 1.1;
+                letter-spacing: -0.02em;
+            }
+
+            .section-header h2 {
+                font-size: clamp(1.8rem, 8vw, 3rem);
+                line-height: 1.15;
+            }
+
+            section { padding: 4rem 5%; }
+
             .gallery-grid { columns: 1; }
             .package-card.featured { transform: scale(1); }
             .wedding-grid { grid-template-columns: 1fr; }
+            .wedding-img { height: 280px; }
             .testimonial-carousel { grid-template-columns: 1fr; }
-            .trust-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
-            .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-            .services-strip { padding: 3rem 5%; }
-            .hero-content h1 { font-size: 2.5rem; line-height: 1.15; }
-            .hero-content .cursive { font-size: 1.6rem; }
+            .trust-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            footer { padding: 5rem 5% 2rem; }
+            .services-strip { padding: 3rem 5%; gap: 1.5rem; }
+            .service-item { min-width: calc(50% - 0.75rem); }
+
+            .hero-content h1 {
+                font-size: clamp(1.8rem, 7vw, 2.8rem);
+                line-height: 1.15;
+            }
+            .hero-content .cursive { font-size: 1.5rem; }
+            .hero-content p { font-size: 0.8rem; letter-spacing: 1px; }
+
             .package-grid { grid-template-columns: 1fr; }
-            .package-card { padding: 3rem 2rem; }
-            .testimonial-card { padding: 2rem; }
-            .cta-banner { padding: 4rem 6%; }
+            .package-card { padding: 2.5rem 1.5rem; }
+            .testimonial-card { padding: 2rem 1.5rem; }
+            .cta-banner { padding: 4rem 5%; }
+            .section-header { margin-bottom: 3.5rem; }
+
+            /* Contact page */
+            #contact-page .wedding-grid {
+                grid-template-columns: 1fr;
+            }
+            #contact-page [style*="padding: 4rem"] {
+                padding: 2rem !important;
+            }
         }
 
         @media (max-width: 480px) {
-            .section-header h2 { font-size: 1.8rem; }
-            .trust-grid { grid-template-columns: 1fr; }
-            .hero-content h1 { font-size: 2rem; }
+            .display-lg {
+                font-size: clamp(1.5rem, 9vw, 2.2rem);
+                line-height: 1.1;
+            }
+            .section-header h2 {
+                font-size: clamp(1.5rem, 9vw, 2.2rem);
+            }
+            .trust-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .hero-content h1 { font-size: clamp(1.5rem, 8vw, 2rem); }
+            .hero-content .cursive { font-size: 1.3rem; }
             .cta-banner { padding: 3rem 5%; }
+            .service-item { min-width: calc(50% - 0.75rem); }
+            .wa-float { bottom: 20px; right: 20px; width: 55px; height: 55px; font-size: 1.8rem; }
+            section { padding: 3.5rem 5%; }
+            footer { padding: 4rem 5% 2rem; }
+            .package-card h2 { font-size: 2rem; }
+            .package-card h3 { font-size: 1.5rem; }
         }
     </style>
 </head>
@@ -1103,9 +1153,9 @@
         // Navbar Scroll Effect
         window.addEventListener('scroll', () => {
             const nav = document.getElementById('nav');
-            const isMobile = window.innerWidth <= 768;
-            if (window.scrollY > 100) nav.style.padding = isMobile ? "1rem 6%" : "1rem 8%";
-            else nav.style.padding = isMobile ? "1.2rem 6%" : "1.5rem 8%";
+            const isMobile = window.innerWidth <= 900;
+            if (window.scrollY > 100) nav.style.padding = isMobile ? "1rem 5%" : "1rem 4%";
+            else nav.style.padding = isMobile ? "1.2rem 5%" : "1.2rem 4%";
         });
 
         // --- Mobile Menu ---
@@ -1129,7 +1179,7 @@
 
         // Close mobile menu on resize to desktop
         window.addEventListener('resize', () => {
-            if (window.innerWidth > 768) closeMobileMenu();
+            if (window.innerWidth > 900) closeMobileMenu();
         });
     </script>
 </body>
